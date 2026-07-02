@@ -1,0 +1,47 @@
+[package]
+name = "bwa-mem2"
+kind = "tool"
+version = "2.3"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[meta]
+domain = "bio"
+categories = ["genomics", "alignment", "sequence-alignment", "short-read-alignment", "ngs"]
+keywords = ["bwa-mem2", "bwa-mem", "alignment", "short-read", "fastq", "sam", "indexing", "burrows-wheeler", "simd", "ngs"]
+description = "BWA-MEM2, the next version of BWA-MEM for fast short-read alignment."
+
+[repository]
+url = "https://github.com/taffish/bwa-mem2"
+
+[command]
+name = "taf-bwa-mem2"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/bwa-mem2:2.3-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64"
+
+[upstream]
+type = "github"
+repo = "bwa-mem2/bwa-mem2"
+homepage = "https://github.com/bwa-mem2/bwa-mem2"
+release_url = "https://github.com/bwa-mem2/bwa-mem2/releases/tag/v2.3"
+downloads = "https://github.com/bwa-mem2/bwa-mem2/releases/download/v2.3/bwa-mem2-2.3_x64-linux.tar.bz2"
+version = "2.3"
+license = "MIT"
+citation = "Vasimuddin Md, Sanchit Misra, Heng Li, Srinivas Aluru. Efficient Architecture-Aware Acceleration of BWA-MEM for Multicore Systems. IEEE IPDPS, 2019."
+doi = "10.1109/IPDPS.2019.00041"
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 120
+exist = ["bwa-mem2", "bwa-mem2.sse41", "bwa-mem2.sse42", "bwa-mem2.avx", "bwa-mem2.avx2", "bwa-mem2.avx512bw"]
+test = ["{ bwa-mem2 2>&1 || true; } | grep -F 'Usage: bwa-mem2 <command> <arguments>' >/dev/null", "bwa-mem2 version 2>&1 | grep -Fx '2.2.1' >/dev/null", "{ bwa-mem2 index 2>&1 || true; } | grep -F 'Usage: bwa-mem2 index [-p prefix] <in.fasta>' >/dev/null", "{ bwa-mem2 mem 2>&1 || true; } | grep -F 'Usage: bwa-mem2 mem [options] <idxbase> <in1.fq> [in2.fq]' >/dev/null", "find /usr/local/bin -maxdepth 1 -type f -name 'bwa-mem2*' -print0 | xargs -0 ldd > /tmp/taf-bwa-mem2-ldd.txt && if grep -F 'not found' /tmp/taf-bwa-mem2-ldd.txt; then exit 1; fi", "tmp=/tmp/taf-bwa-mem2-smoke-$$; rm -rf \"$tmp\"; mkdir -p \"$tmp\"; cd \"$tmp\"; printf '>chr1\\nACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGT\\n' > ref.fa; printf '@read1\\nACGTACGTACGTACGTACGT\\n+\\nFFFFFFFFFFFFFFFFFFFF\\n' > reads.fq; bwa-mem2 index ref.fa >/tmp/taf-bwa-mem2-index.log 2>&1; bwa-mem2 mem ref.fa reads.fq > aln.sam 2>/tmp/taf-bwa-mem2-mem.log; grep -F '@SQ' aln.sam >/dev/null; grep -F 'read1' aln.sam >/dev/null; rm -rf \"$tmp\" /tmp/taf-bwa-mem2-index.log /tmp/taf-bwa-mem2-mem.log"]

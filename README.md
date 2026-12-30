@@ -8,6 +8,10 @@ BWA-MEM2 aligns single-end or paired-end short reads to an indexed reference and
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**BWA-MEM2 2.3** runs as `bwa-mem2` and selects a CPU-specific executable automatically. The image includes `bwa-mem2.sse41`, `bwa-mem2.sse42`, `bwa-mem2.avx`, `bwa-mem2.avx2` and `bwa-mem2.avx512bw` for x86-64. The upstream v2.3 binary still reports `2.2.1` for `bwa-mem2 version`.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.

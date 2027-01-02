@@ -2,9 +2,14 @@
 
 BWA-MEM2 aligns single-end or paired-end short reads to an indexed reference and produces SAM output.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+BWA-MEM2 is developed by the [BWA-MEM2 project](https://github.com/bwa-mem2/bwa-mem2). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `bwa-mem2` · `2.3-r1` · [Upstream](https://github.com/bwa-mem2/bwa-mem2) · [TAFFISH Hub](https://taffish.github.io/en/apps/bwa-mem2/2.3-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bwa-mem2` · `2.3-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/bwa-mem2/2.3-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bwa-mem2) and [GHCR](https://github.com/taffish/bwa-mem2/pkgs/container/bwa-mem2).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 

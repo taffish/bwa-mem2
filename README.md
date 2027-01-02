@@ -8,7 +8,7 @@ BWA-MEM2 is developed by the [BWA-MEM2 project](https://github.com/bwa-mem2/bwa-
 
 **TAFFISH Tool** · `bwa-mem2` · `2.3-r1`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/bwa-mem2/2.3-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/bwa-mem2/2.3-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bwa-mem2) and [GHCR](https://github.com/taffish/bwa-mem2/pkgs/container/bwa-mem2).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
